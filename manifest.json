@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "YT Ad Skipper (local)",
+  "version": "0.1.0",
+  "description": "Tự bỏ qua quảng cáo YouTube bằng cách tua/tắt tiếng/ẩn. Dùng cá nhân, chạy local.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["hide.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "YT Ad Skipper",
+    "default_popup": "popup/popup.html"
+  }
+}
