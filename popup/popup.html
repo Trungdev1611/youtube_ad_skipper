@@ -3,14 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <style>
-    body { width: 220px; font: 14px system-ui, sans-serif; margin: 12px; }
-    label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    body { width: 260px; font: 14px system-ui, sans-serif; margin: 12px; }
+    label { display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 4px 0; }
+    .group { margin-top: 10px; padding-top: 8px; border-top: 1px solid #ddd; }
+    .hint { color: #777; font-size: 12px; margin: 0 0 4px; }
+    small { color: #999; }
     p { margin: 10px 0 0; color: #555; }
     button { margin-top: 10px; }
   </style>
 </head>
 <body>
-  <label><input type="checkbox" id="enabled" /> Bật bỏ qua quảng cáo</label>
+  <label><input type="checkbox" id="enabled" /> <b>Bật extension</b></label>
+
+  <div class="group">
+    <p class="hint">Bật từng hành động để thử. Cái nào làm treo thì tắt đi.</p>
+    <label><input type="checkbox" id="optClick" /> Bấm nút "Bỏ qua"</label>
+    <label><input type="checkbox" id="optMute" /> Tắt tiếng quảng cáo</label>
+    <label><input type="checkbox" id="optSpeed" /> Tăng tốc 16x <small>(có thể treo)</small></label>
+    <label><input type="checkbox" id="optSeek" /> Nhảy tới cuối <small>(dễ treo)</small></label>
+    <p class="hint">Sau khi đổi, không cần tải lại trang. Cầu chì: quảng cáo quá 20 giây thì tự dừng can thiệp.</p>
+  </div>
+
   <p>Đã qua: <b id="count">0</b> quảng cáo</p>
   <button id="reset">Đặt lại số đếm</button>
   <script src="popup.js"></script>
